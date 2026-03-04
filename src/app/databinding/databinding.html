@@ -1,0 +1,46 @@
+<p class="data">databinding works!</p>
+<div class="container">
+  <h2 class="mb-4 text-primary">Angular Data Binding Demonstration</h2>
+  <p class="text-secondary">
+  This section explains how Angular connects your component logic with the user interface using various types of data binding.</p>
+    
+  <!-- INTERPOLATION --> 
+      <h4 class="mt-4 text-success">1. Interpolation</h4>
+      <p>Welcome, {{ userName }}! This message is displayed using Angular interpolation.</p>
+      <p>Current Course: <strong>{{ courseName }}</strong></p>
+
+      <h4 class="mt-4 text-success">2. Property Binding</h4>
+      <p>Below input fields demonstrate how Angular sets HTML properties dynamically.</p>
+
+      <input type="text" class="form-control" [value] = "courseName">
+      <input class="form-control" [type]="inputType" [max]="maxlength" [minLength]="minChar">
+      
+      <h4 class="mt-4 text-success">3. Class Binding</h4>
+      <p [class]="myClassName" class="fw-bold">Hello, this is an example paragraph. This paragraph uses Angular class binding to apply dynamic styles.</p>
+
+      <h4 class="mt-4 text-success">4. Event Binding</h4>
+      <p>Click the buttons below to trigger component methods using event binding.</p>
+      <button class="btn btn-success me-2" (click)="showWelcomeMessage()">Show Message</button>
+      <button class="btn btn-warning" (click)="changeCourseName()">Change Course</button>
+
+      <h4 class="mt-4 text-success">5. Event Binding with Dropdown</h4>
+      <p>Select a city to trigger a component event:</p>
+      <select class="form-select" (change)="onCityChange()">
+          <option value="Pune">Pune</option>
+          <option value="Nagpur">Nagpur</option>
+          <option value="Mumbai">Mumbai</option></select>
+      <input type="text" class="form-control" [(ngModel)]="courseName">
+
+      <!-- INPUT with EVENT + PROPERTY BINDING --> 
+       <h4 class="mt-4 text-success">6. Combined Event + Property Binding</h4>
+       <p>Here, the input updates the component property in real time.</p>
+      <input type="text" (input)="NameInput($event)" placeholder="Type your name" [(ngModel)]="userName"/> 
+      <p>Updated Name: <strong> {{ userName }}</strong></p>
+      
+
+      <h4 class="mt-4 text-success">7. Two-Way Data Binding (ngModel)</h4>
+      <p>Using <code>[(ngModel)]</code>, changes in UI and component stay synchronized.</p>
+      <input type="text" class="form-control my-2" [(ngModel)]="courseName">
+      <p>Live Course Name: <strong>{{ courseName }}</strong></p>
+
+</div>

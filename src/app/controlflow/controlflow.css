@@ -1,0 +1,38 @@
+.controlf{
+    box-shadow: 0px 4px 15px rgba(181, 178, 7, 0.73);
+    border-radius: 12px;
+}
+
+.container.p-4{
+    max-width: 1500px;
+    border-color: black;
+    background-color: #008CBA;
+    padding: 25px;
+    margin:30px auto;
+    border-radius: 12px;
+    box-shadow: 0px 4px 15px rgba(1, 23, 43, 0.73);
+    animation: fadeIn 0.6s ease-in-out;
+}    
+
+.table-border{
+    background-color: #70c1e3;
+}
+
+.mb-4.text-primary{
+    text-align: center;
+    -webkit-text-fill-color: yellowgreen;
+}
+
+.text-muted.mb-4{
+    box-shadow: 0px 4px 15px rgba(2, 67, 107, 0.73);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.fw-bold.text-secondary{
+    -webkit-text-fill-color:#033e75;
+}
+
+.text-muted{
+    -webkit-text-fill-color: azure;
+}

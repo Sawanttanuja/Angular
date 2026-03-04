@@ -1,0 +1,93 @@
+<p class="controlf">controlflow works!</p>
+<div class="container p-4">
+    <h2 class="mb-4 text-primary">Angular Control Flow Demonstration</h2>
+    <p class="text-muted mb-4">
+    This page demonstrates Angular’s latest control flow blocks including 
+    <strong>if</strong>, <strong>else</strong>, <strong>else if</strong>, and 
+    <strong>for</strong>. Use the controls below to interact with the examples.
+    </p>
+
+    <table class="table-borderw-100">
+        <tr>
+            <td class="p-3">
+                <h5 class="fw-bold text-secondary">1. Conditional Rendering using if / else</h5>
+                <p class="text-muted"> Use <strong>if</strong> to conditionally display UI elements.Here, the paragraph is controlled using Show/Hide buttons.</p>
+                @if (isParaVisible === true) {
+                <p class="text-success fw-bold">✅ This is Sample Paragraph is Visible.</p>
+                } @else {
+                <h3 class="text-danger">❌ the Paragraph is currently hidden.</h3>
+                }
+            </td>
+            <td class="text-center">
+            <button class="btn btn-success me-2" (click)="showP()">Show Paragraph</button>
+            <button class="btn btn-danger" (click)="hideP()">Hide Paragraph</button>
+            </td>
+        </tr>
+
+        <!-- Month Name Example -->
+        <tr>
+            <td class="p-3">
+        
+                <h5 class="fw-bold text-secondary">2.  Multi-Condition Rendering using else-if</h5>
+                <p class="text-muted">Use <strong>else-if</strong> to handle multiple conditional cases. Enter a month code (e.g., <em>jan, feb, mar, apr</em>).</p>
+                <label for="text">Enter Month:</label>
+                <input type="text" class="form-control w-50 mb-3"
+                [(ngModel)]="startMonthName" placeholder="Enter month code">
+
+                @if (cleanMonth  === 'jan') {
+                <span class="badge bg-primary p-2">📅 January - First month of the year</span>
+                } @else if (cleanMonth === 'feb') {
+                <span class="badge bg-info p-2">📅 February - Month of celebrations/sorter Month</span>
+                } @else if (cleanMonth === 'mar') {
+                <span class="badge bg-success p-2">📅 March - Welcome spring</span>
+                } @else if (cleanMonth === 'apr') {
+                <span class="badge bg-warning p-2">📅 April - Bright and pleasant month</span>
+                } @else {
+                <span class="badge bg-danger p-2">⚠️ Invalid month. Try: jan / feb / mar / apr</span>
+                }
+            </td>
+
+          
+        </tr>
+        
+        <!-- City List -->
+        <tr>
+            <td colspan="2" class="p-3">
+                <h5 class="fw-bold text-secondary">3. Loop Rendering using for</h5>
+                <p class="text-muted">The <strong>for</strong> block is used to loop over lists. Below is a dynamically rendered list of cities:</p>
+                 <ul class="list-group w-50">
+                    @for(item of citylist; track $index) {
+                    <li class="list-group-item">{{$index + 1}}.{{ item }}</li>
+                    }
+                </ul>
+            </td>
+        </tr>
+        
+         <!-- Select City -->
+        <tr>
+            <td colspan="2" class="p-3">
+                <h5 class="fw-bold text-secondary">4. Dropdown Rendered With for</h5>
+                <p class="text-muted">Select a city from the dynamically generated dropdown list.</p>
+
+                <select class="form-select w-50">
+                    @for (item of citylist; track $index) { 
+                    <option>{{item}}</option>
+                    }
+                </select>
+            </td>
+        </tr>
+    </table>
+
+    <hr class="my-4">
+
+    <!-- Extra Content Section -->
+    <div class="mt-4">
+        <h4 class="fw-bold.text-secondary">Summary</h4>
+        <ul class="text-muted">
+            <li><strong>if</strong> replaces *ngIf for cleaner syntax.</li>
+            <li><strong>else-if</strong> allows multiple branching conditions.</li>
+            <li><strong>for</strong> replaces *ngFor with better readability.</li>
+            <li>All new control flow features improve template clarity and performance.</li>
+      </ul>   
+    </div>
+</div>

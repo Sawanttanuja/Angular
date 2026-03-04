@@ -1,0 +1,65 @@
+<p class="data">Template works!</p>
+<div class="container mt-4">
+  <h2 class="text-center text-primary">Tamplate form example</h2>
+  <form #regForm="ngForm" (ngSubmit)="onSubmit(regForm)" class="p-4 shadow rounded bg-light">
+
+    <!-- Name -->
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input type="text" class="form-control"
+             name="name" [(ngModel)]="registration.name"
+             required #name="ngModel">
+      <div class="text-danger mt-1" *ngIf="name.invalid && name.touched">
+        Name is required.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control"
+             name="email" [(ngModel)]="registration.email"
+             required email #email="ngModel">
+      <div class="text-danger mt-1" *ngIf="email.invalid && email.touched">
+        Valid email is required.
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-3">
+      <label class="form-label">Phone</label>
+      <input type="tel" class="form-control"
+             name="phone" [(ngModel)]="registration.phone"
+             required pattern="[0-9]{10}" #phone="ngModel">
+      <div class="text-danger mt-1" *ngIf="phone.invalid && phone.touched">
+        Enter a valid 10-digit phone number.
+      </div>
+    </div>
+
+    <!-- Event Type -->
+    <div class="mb-3">
+      <label class="form-label">Event Type</label>
+      <select class="form-select"
+              name="eventType" [(ngModel)]="registration.eventType"
+              required #eventType="ngModel">
+        <option value="" disabled>Select Event</option>
+        <option value="workshop">Workshop</option>
+        <option value="seminar">Seminar</option>
+        <option value="webinar">Webinar</option>
+      </select>
+      <div class="text-danger mt-1" *ngIf="eventType.invalid && eventType.touched">
+        Please select an event type.
+      </div>
+    </div>
+
+    <!-- Comments -->
+    <div class="mb-3">
+      <label class="form-label">Comments</label>
+      <textarea class="form-control" name="comments" [(ngModel)]="registration.comments" rows="3"></textarea>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn btn-primary w-100" [disabled]="regForm.invalid">Register</button>
+  </form>
+
+  

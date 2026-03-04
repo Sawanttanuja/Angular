@@ -1,0 +1,97 @@
+<h1>Angular Component</h1>
+    <button class="button button1" (click)="showMessage()">Home</button>
+    <button class="button button2" routerLink="/controlflow">controlflow</button>
+    <button class="button button3" routerLink="/databinding">databinding</button>
+    <button class="button button4" routerLink="/directives">directives</button>
+    <button class="button button5" routerLink="/Reactive">Reactive</button>
+    <button class="button button6" routerLink="/Template">Template</button>
+<hr/>
+<router-outlet></router-outlet>
+<style>
+.button {
+  border: none;
+  color: white;
+  padding: 16px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+}
+
+.button1 {
+  background-color: white;
+  color: black;
+  border: 2px solid #04AA6D;
+  
+  
+}
+
+.button1:hover {
+  background-color: #04AA6D;
+  color: white;
+}
+
+.button2 {
+  background-color: white;
+  color: black;
+  border: 2px solid #008CBA;
+}
+
+.button2:hover {
+  background-color: #008CBA;
+  color: white;
+}
+
+.button3 {
+  background-color: white;
+  color: black;
+  border: 2px solid #b100ba;
+}
+
+.button3:hover {
+  background-color: #b100ba;
+  color: white;
+}
+
+.button4 {
+  background-color: white;
+  color: black;
+  border: 2px solid #ba7300;
+}
+
+.button4:hover {
+  background-color: #ba7300;
+  color: white;
+}
+
+.button5 {
+  background-color: white;
+  color: black;
+  border: 2px solid #ff8484;
+}
+
+.button5:hover {
+  background-color: #ff8484;
+  color: white;
+}
+
+.button6 {
+  background-color: white;
+  color: black;
+  border: 2px solid #017b6a;
+
+}
+.button6:hover {
+  background-color: #078e91;
+  color: white;
+}
+</style>
+
+<app-controlflow></app-controlflow>
+<app-databinding></app-databinding>
+<app-directives></app-directives>
+<app-Reactive></app-Reactive>
+<app-Template></app-Template>

@@ -1,0 +1,45 @@
+<p class="reactive">welcome, Rective Component Works!</p>
+<div class="container mt-4"> 
+<h3 class="text-primary">Reactive Form Example</h3> 
+<form action="registrationForm" (ngSubmit)="onSubmit()">
+<!-- Name --> 
+<div class="mb-3"> 
+<label>Name</label> 
+<input type="text" formControlName="name" class="form-control" /> 
+<div class="text-danger" [@if]="registrationForm.get('name')?.invalid && 
+registrationForm.get('name')?.touched"> 
+Name is required (min 3 chars). 
+</div> 
+</div> 
+<!-- Email --> 
+<div class="mb-3"> 
+<label>Email</label> 
+<input type="email" formControlName="email" class="form-control" /> 
+<div class="text-danger" [@if]="registrationForm.get('email')?.invalid && 
+registrationForm.get('email')?.touched">
+Enter a valid email. 
+</div> 
+</div> 
+<!-- Phone --> 
+<div class="mb-3"> 
+<label>Phone</label> 
+<input type="text" formControlName="phone" class="form-control" /> 
+<div class="text-danger" [@if]="registrationForm.get('phone')?.invalid && 
+registrationForm.get('phone')?.touched"> 
+Enter a valid 10-digit phone number. 
+</div> 
+</div> 
+<!-- Password --> 
+<div class="mb-3"> 
+<label>Password</label> 
+<input type="password" formControlName="password" class="form-control" /> 
+</div> 
+<!-- Confirm Password --> 
+<div class="mb-3"> 
+<label>Confirm Password</label> 
+<input type="password" formControlName="confirmPassword" class="form-control" /> 
+</div> 
+<!-- Submit --> 
+<button type="Submit" class="btn btn-success" [disabled]="registrationForm.invalid">Submit</button> 
+</form> 
+</div> 
